@@ -31,7 +31,6 @@ public class DisplayScreen {
 		frame.setSize(width, height);
 		frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 		frame.setResizable(false);
-		frame.setVisible(true);
 		frame.setBackground(Color.black);
 
 		iconURL = getClass().getResource("/Sheets/icon.png");
@@ -48,6 +47,7 @@ public class DisplayScreen {
 		frame.add(canvas);
 		frame.pack();
 		frame.setLocationRelativeTo(null);
+		frame.setVisible(true);
 	}
 
     /*
