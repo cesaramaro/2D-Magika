@@ -1,6 +1,7 @@
 package Resources;
 
 import java.io.BufferedReader;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.IOException;
 
@@ -12,7 +13,11 @@ public class Utils {
     public static String loadFileAsString(String path){
         StringBuilder builder = new StringBuilder();
         try{
-            BufferedReader br = new BufferedReader(new InputStreamReader(Utils.class.getResourceAsStream(path)));
+            InputStream in = Utils.class.getResourceAsStream(path);
+            if (in == null) {
+                throw new IllegalStateException("Missing resource: " + path);
+            }
+            BufferedReader br = new BufferedReader(new InputStreamReader(in));
             String line;
             while((line = br.readLine()) !=null){
                 builder.append(line + "\n");
