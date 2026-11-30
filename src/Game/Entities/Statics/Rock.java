@@ -7,7 +7,6 @@ import Main.Handler;
 
 import javax.sound.sampled.*;
 import java.awt.*;
-import java.io.File;
 import java.io.IOException;
 import java.util.Random;
 
@@ -16,7 +15,6 @@ import java.util.Random;
  */
 public class Rock extends StaticEntity {
 
-    private File audioFile;
     private AudioInputStream audioStream;
     private AudioFormat format;
     private DataLine.Info info;
@@ -35,8 +33,7 @@ public class Rock extends StaticEntity {
         this.type = type;
         
         try {
-            audioFile = new File("res/music/Pickaxe.wav");
-            audioStream = AudioSystem.getAudioInputStream(audioFile);
+            audioStream = AudioSystem.getAudioInputStream(getClass().getResource("/music/Pickaxe.wav"));
             format = audioStream.getFormat();
             info = new DataLine.Info(Clip.class, format);
             audioClip = (Clip) AudioSystem.getLine(info);

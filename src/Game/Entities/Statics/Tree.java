@@ -7,14 +7,12 @@ import Main.Handler;
 
 import javax.sound.sampled.*;
 import java.awt.*;
-import java.io.File;
 import java.io.IOException;
 
 /**
  * Created by Elemental on 1/1/2017.
  */
 public class Tree extends StaticEntity {
-    private File audioFile;
     private AudioInputStream audioStream;
     private AudioFormat format;
     private DataLine.Info info;
@@ -30,8 +28,7 @@ public class Tree extends StaticEntity {
         this.type = type;
 
         try {
-            audioFile = new File("res/music/Chopping.wav");
-            audioStream = AudioSystem.getAudioInputStream(audioFile);
+            audioStream = AudioSystem.getAudioInputStream(getClass().getResource("/music/Chopping.wav"));
             format = audioStream.getFormat();
             info = new DataLine.Info(Clip.class, format);
             audioClip = (Clip) AudioSystem.getLine(info);

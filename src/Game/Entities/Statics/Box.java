@@ -7,7 +7,6 @@ import Main.Handler;
 
 import javax.sound.sampled.*;
 import java.awt.*;
-import java.io.File;
 import java.io.IOException;
 import java.util.Random;
 
@@ -15,7 +14,6 @@ import java.util.Random;
  * Created by Elemental on 1/1/2017.
  */
 public class Box extends StaticEntity {
-    private File audioFile;
     private AudioInputStream audioStream;
     private AudioFormat format;
     private DataLine.Info info;
@@ -32,8 +30,7 @@ public class Box extends StaticEntity {
         health=10;
         this.type = type;
         try {
-            audioFile = new File("res/music/Chopping.wav");
-            audioStream = AudioSystem.getAudioInputStream(audioFile);
+            audioStream = AudioSystem.getAudioInputStream(getClass().getResource("/music/Chopping.wav"));
             format = audioStream.getFormat();
             info = new DataLine.Info(Clip.class, format);
             audioClip = (Clip) AudioSystem.getLine(info);

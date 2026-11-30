@@ -15,7 +15,6 @@ import javax.sound.sampled.*;
 import java.awt.*;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
 
 /**
@@ -50,7 +49,6 @@ public class Game implements Runnable {
     private Handler handler;
 
     //Res.music
-    private File audioFile;
     private AudioInputStream audioStream;
     private AudioFormat format;
     private DataLine.Info info;
@@ -94,8 +92,7 @@ public class Game implements Runnable {
         State.setState(menuState);
 
         try {
-            audioFile = new File("res/music/nature.wav");
-            audioStream = AudioSystem.getAudioInputStream(audioFile);
+            audioStream = AudioSystem.getAudioInputStream(getClass().getResource("/music/nature.wav"));
             format = audioStream.getFormat();
             info = new DataLine.Info(Clip.class, format);
             audioClip = (Clip) AudioSystem.getLine(info);
@@ -174,7 +171,13 @@ public class Game implements Runnable {
     private void render(){
         bs = display.getCanvas().getBufferStrategy();
         if(bs == null){
-            display.getCanvas().createBufferStrategy(3);
+            // Blitting instead of page flipping, which CheerpJ does not support
+            try {
+                display.getCanvas().createBufferStrategy(3, new BufferCapabilities(
+                        new ImageCapabilities(true), new ImageCapabilities(true), null));
+            } catch (AWTException e) {
+                display.getCanvas().createBufferStrategy(3);
+            }
             return;
         }
         g = bs.getDrawGraphics();
