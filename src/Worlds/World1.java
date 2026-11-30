@@ -19,7 +19,7 @@ public class World1 extends BaseWorld{
         super(handler,path,player);
         this.handler = handler;
         currentWorld = 1;
-        caveWorld = new CaveWorld(handler,"res/Maps/caveMap.map",player);
+        caveWorld = new CaveWorld(handler,"/Maps/caveMap.map",player);
         // Entities in World
         entityManager.addEntity(new Tree(handler, 100, 250,"Tree"));
         entityManager.addEntity(new Rock(handler, 100, 450,"Rock"));

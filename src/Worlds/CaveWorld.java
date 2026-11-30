@@ -26,7 +26,7 @@ public class CaveWorld extends BaseWorld {
         this.handler = handler;
         this.player = player;
         currentWorld = 2;
-        darkWorld = new DarkWorld(handler, "res/Maps/darkMap.map", player);
+        darkWorld = new DarkWorld(handler, "/Maps/darkMap.map", player);
         
         entityManager.addEntity(new Bush(handler, 100, 450, "Bush"));
         entityManager.addEntity(new Tree(handler, 110, 270, "Tree"));
